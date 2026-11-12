@@ -143,8 +143,8 @@ module "linux_vm" {
   location          = local.location
   tags              = module.tags.tags
 
-  # Reuse the Windows module's VM Insights DCR (it is OS-agnostic): both modules name the one they
-  # create dcr-vminsights-<rg>, so two in one resource group conflict (409) on the same name.
+  # Share the Windows module's VM Insights DCR: the rule is OS-agnostic, so one is enough per
+  # workspace (each module would otherwise create its own, dcr-vminsights-<os>-<rg>).
   vm_insights = {
     data_collection_rule_id = module.windows_vm.data_collection_rule_id
   }

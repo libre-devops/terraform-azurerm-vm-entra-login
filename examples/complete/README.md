@@ -18,8 +18,8 @@ The full Entra ID login build: rg, vnet, NAT gateway egress, Log Analytics, a Wi
 a Windows Server 2025 VM (hotpatching) plus an Ubuntu VM, all with VM Insights so the Azure Monitor
 agent installs alongside the Entra extensions (no `depends_on` between them is needed), Entra ID
 login on all three, and administrator sign-in granted to the deployer through the role-assignment
-module. The Linux VM reuses the Windows module's VM Insights rule, because both modules name the
-rule they create after the resource group and two in one group conflict. Intune enrolment is off
+module. The Linux VM shares the Windows module's VM Insights rule (it is OS-agnostic, so one per
+workspace is enough). Intune enrolment is off
 (the self-test tenant has no Intune); the comment above the module call shows the shape with Intune.
 Run it with `just e2e complete`, which applies the stack then always destroys it.
 
@@ -174,8 +174,8 @@ module "linux_vm" {
   location          = local.location
   tags              = module.tags.tags
 
-  # Reuse the Windows module's VM Insights DCR (it is OS-agnostic): both modules name the one they
-  # create dcr-vminsights-<rg>, so two in one resource group conflict (409) on the same name.
+  # Share the Windows module's VM Insights DCR: the rule is OS-agnostic, so one is enough per
+  # workspace (each module would otherwise create its own, dcr-vminsights-<os>-<rg>).
   vm_insights = {
     data_collection_rule_id = module.windows_vm.data_collection_rule_id
   }
