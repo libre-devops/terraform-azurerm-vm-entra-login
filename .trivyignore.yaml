@@ -1,0 +1,3 @@
+# Trivy waivers: machine-applied source of truth (passed with --ignorefile), mirrored in the README's
+# "Security scan exceptions" table so every waiver is auditable. None so far.
+misconfigurations: []
