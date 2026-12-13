@@ -90,7 +90,7 @@ live: both started in the same second on each Windows VM and completed together)
 ```hcl
 module "vm_entra_login" {
   source  = "libre-devops/vm-entra-login/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   tags = module.tags.tags
 
@@ -107,7 +107,7 @@ module "vm_entra_login" {
 # Who may sign in: administrator sign-in for the platform team across the resource group.
 module "role_assignment" {
   source  = "libre-devops/role-assignment/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   role_assignments = {
     vm_admin_login = {

@@ -34,14 +34,14 @@ module "tags" {
 
 module "rg" {
   source  = "libre-devops/rg/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_groups = [{ name = local.rg_name, location = local.location, tags = module.tags.tags }]
 }
 
 module "network" {
   source  = "libre-devops/network/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -57,7 +57,7 @@ module "network" {
 # pas.windows.net; Linux to login.microsoftonline.com, pas.windows.net and packages.microsoft.com).
 module "public_ip" {
   source  = "libre-devops/public-ip/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -68,7 +68,7 @@ module "public_ip" {
 
 module "nat_gateway" {
   source  = "libre-devops/nat-gateway/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -82,7 +82,7 @@ module "nat_gateway" {
 
 module "log_analytics" {
   source  = "libre-devops/log-analytics-workspace/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -99,7 +99,7 @@ resource "random_password" "admin" {
 # The Windows VMs, with VM Insights so the Azure Monitor agent installs alongside the Entra join.
 module "windows_vm" {
   source  = "libre-devops/windows-vm/azurerm"
-  version = "~> 4.1"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -137,7 +137,7 @@ module "windows_vm" {
 # An Ubuntu VM. The SSH key is a placeholder nobody holds the private half of: Entra ID is the way in.
 module "linux_vm" {
   source  = "libre-devops/linux-vm/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -183,7 +183,7 @@ module "vm_entra_login" {
 # for real estates, and the user role for non-admin access.
 module "role_assignment" {
   source  = "libre-devops/role-assignment/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   role_assignments = {
     vm_admin_login = {

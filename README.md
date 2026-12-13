@@ -90,7 +90,7 @@ live: both started in the same second on each Windows VM and completed together)
 ```hcl
 module "vm_entra_login" {
   source  = "libre-devops/vm-entra-login/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   tags = module.tags.tags
 
@@ -107,7 +107,7 @@ module "vm_entra_login" {
 # Who may sign in: administrator sign-in for the platform team across the resource group.
 module "role_assignment" {
   source  = "libre-devops/role-assignment/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   role_assignments = {
     vm_admin_login = {
@@ -168,15 +168,15 @@ The Requirements, Providers, Inputs, Outputs, and Resources below are generated 
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0, < 2.0.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.17.0, < 2.0.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Modules
 
@@ -185,14 +185,14 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_virtual_machine_extension.linux](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension) | resource |
 | [azurerm_virtual_machine_extension.windows](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_intune_enrollment_enabled"></a> [intune\_enrollment\_enabled](#input\_intune\_enrollment\_enabled) | Enrol the Windows VMs into Microsoft Intune as they join Entra ID (the AADLoginForWindows extension's<br/>mdmId setting). On by default; set false for a tenant without Intune. Enrolment needs Intune plus<br/>Microsoft Entra ID P1 licensing and MDM automatic enrolment scoped to the device, and Windows Server<br/>does not support MDM enrolment at all, so turn it off for Server VMs (per VM with<br/>intune\_enrollment\_overrides when one call mixes desktops and servers). Enrolment happens at join<br/>time: decide before the first apply. Linux VMs ignore this. | `bool` | `true` | no |
 | <a name="input_intune_enrollment_overrides"></a> [intune\_enrollment\_overrides](#input\_intune\_enrollment\_overrides) | Per-VM overrides of intune\_enrollment\_enabled, keyed by Windows VM name (a key of windows\_virtual\_machine\_ids): for example { "vm-srv-ldo-uks-prd-001" = false } to keep a Server VM out of Intune while the desktops enrol. | `map(bool)` | `{}` | no |
 | <a name="input_linux_type_handler_version"></a> [linux\_type\_handler\_version](#input\_linux\_type\_handler\_version) | Major.minor version of the AADSSHLoginForLinux extension. Minor versions auto-upgrade, so this rarely needs changing. | `string` | `"1.0"` | no |
@@ -204,7 +204,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_intune_enrollment"></a> [intune\_enrollment](#output\_intune\_enrollment) | Map of Windows VM name to whether it enrols into Intune (the module default with per-VM overrides applied). |
 | <a name="output_linux_extension_ids"></a> [linux\_extension\_ids](#output\_linux\_extension\_ids) | Map of Linux VM name to its AADSSHLoginForLinux extension id. |
 | <a name="output_login_role_names"></a> [login\_role\_names](#output\_login\_role\_names) | The built-in roles that authorise Entra ID sign-in to these VMs, for the role-assignment module: administrator (Virtual Machine Administrator Login) and user (Virtual Machine User Login). Owner or Contributor alone does not grant sign-in. |

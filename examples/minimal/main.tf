@@ -25,14 +25,14 @@ module "tags" {
 
 module "rg" {
   source  = "libre-devops/rg/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_groups = [{ name = local.rg_name, location = local.location, tags = module.tags.tags }]
 }
 
 module "network" {
   source  = "libre-devops/network/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -48,7 +48,7 @@ module "network" {
 # and pas.windows.net, so the subnet egresses through a NAT gateway.
 module "public_ip" {
   source  = "libre-devops/public-ip/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -59,7 +59,7 @@ module "public_ip" {
 
 module "nat_gateway" {
   source  = "libre-devops/nat-gateway/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -81,7 +81,7 @@ resource "random_password" "admin" {
 # egress before the extension runs.
 module "windows_vm" {
   source  = "libre-devops/windows-vm/azurerm"
-  version = "~> 4.1"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
